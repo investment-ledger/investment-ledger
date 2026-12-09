@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "sec-edgar": {
+      "command": "uvx",
+      "args": ["sec-edgar-mcp@1.1.0"],
+      "env": {"SEC_EDGAR_USER_AGENT": "<ORGANIZATION> <CONTACT_EMAIL>"}
+    },
+    "yfinance": {
+      "command": "uvx",
+      "args": ["mcp-server-yfinance@0.1.0a0"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch@2026.12.5"]
+    },
+    "akshare": {
+      "command": "uvx",
+      "args": ["--from", "aktools", "aktools-mcp"]
+    }
+  }
+}

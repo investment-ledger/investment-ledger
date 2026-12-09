@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investment Ledger 能力全景、计算逻辑与严谨性白皮书</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 13mm 15mm 13mm;
+    @top-left {
+      content: "INVESTMENT LEDGER · 能力全景与严谨计算白皮书";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #627d98;
+      letter-spacing: 0.04em;
+    }
+    @top-right {
+      content: "公开架构版 · 2026-12";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #627d98;
+    }
+    @bottom-left {
+      content: "公开方法演示 · 非投资建议";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #829ab1;
+    }
+    @bottom-right {
+      content: "第 " counter(page) " / " counter(pages) " 页";
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #627d98;
+    }
+  }
+  @page :first {
+    margin-top: 11mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+
+  :root {
+    --navy: #102a43;
+    --navy-mid: #1e3a5f;
+    --slate: #486581;
+    --muted: #627d98;
+    --ink: #1f2933;
+    --line: #d9e2ec;
+    --soft: #f5f7fa;
+    --card: #ffffff;
+    --crimson: #9b2c2c;
+    --teal: #115e59;
+    --amber: #975a16;
+    --amber-bg: #fffbeb;
+    --teal-bg: #f0fdfa;
+    --blue-bg: #eff6ff;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f0f4f8;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-wrap {
+    max-width: 960px;
+    margin: 24px auto;
+    background: #ffffff;
+    padding: 36px 40px 48px;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(16, 42, 67, 0.08);
+  }
+  @media print {
+    body { background: #ffffff; font-size: 9pt; line-height: 1.56; }
+    .page-wrap { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0b2239 0%, #163a5f 62%, #1d4e6e 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 16px 20px 14px;
+    margin-bottom: 10px;
+  }
+  .hero-kicker {
+    font-size: 7.5pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9fb3c8;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 17.5pt;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+  .hero-sub {
+    margin: 0 0 10px;
+    font-size: 8.8pt;
+    line-height: 1.5;
+    color: #d9e2ec;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 7.6pt;
+    color: #bcccdc;
+  }
+  .hero-meta strong { color: #ffffff; font-weight: 600; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy-mid);
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .kpi-num {
+    font-size: 11.8pt;
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .kpi-label {
+    font-size: 7.8pt;
+    font-weight: 600;
+    color: var(--slate);
+    margin-top: 2px;
+  }
+  .kpi-desc {
+    font-size: 7.1pt;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.32;
+  }
+
+  /* Section Headings */
+  h2 {
+    font-size: 12.5pt;
+    color: var(--navy);
+    margin: 18px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--navy);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h2 .sec-no {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  h3 {
+    font-size: 10.2pt;
+    color: var(--navy-mid);
+    margin: 13px 0 6px;
+    padding-left: 8px;
+    border-left: 3px solid var(--crimson);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p { margin: 5px 0 7px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 7.9pt;
+    background: #eef2f6;
+    color: #102a43;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+  }
+
+  /* Architecture Diagram Box */
+  .diagram-box {
+    background: #fafcfe;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 8px 10px 5px;
+    margin: 6px 0 10px;
+    break-inside: avoid;
+  }
+  .diagram-cap {
+    font-size: 7.5pt;
+    color: var(--muted);
+    margin-top: 3px;
+    text-align: center;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 10px;
+    font-size: 8pt;
+    line-height: 1.44;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th {
+    background: #e9eff6;
+    color: var(--navy);
+    font-weight: 700;
+    text-align: left;
+    padding: 5px 6.5px;
+    border-top: 1.5px solid var(--navy);
+    border-bottom: 1px solid #bcccdc;
+    white-space: nowrap;
+  }
+  td {
+    padding: 5px 6.5px;
+    border-bottom: 1px solid #e4ebf1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) td { background: #fafbfd; }
+
+  .col-id {
+    width: 19%;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .col-id .mod-code {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 6.9pt;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+  .col-logic { width: 31%; }
+  .col-rigor { width: 26%; }
+  .col-unique { width: 24%; }
+
+  .badge {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: 1px;
+  }
+  .b-navy { background: #dce8f5; color: #102a43; }
+  .b-teal { background: #d5f3ee; color: #115e59; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-red { background: #fde8e8; color: #9b2c2c; }
+
+  /* Callout */
+  .callout {
+    background: var(--soft);
+    border-left: 3.5px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    margin: 8px 0 12px;
+    font-size: 8.6pt;
+    break-inside: avoid;
+  }
+  .callout strong { color: var(--navy); }
+
+  /* Formula Cards */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 8px 0 12px;
+  }
+  .f-card {
+    background: #fafbfd;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 11px;
+    break-inside: avoid;
+  }
+  .f-title {
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .f-eq {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.2pt;
+    background: #eef3f8;
+    border-left: 2.5px solid var(--navy-mid);
+    padding: 5px 7px;
+    border-radius: 0 4px 4px 0;
+    color: #0b2239;
+    margin: 4px 0 5px;
+    line-height: 1.45;
+  }
+  .f-note {
+    font-size: 7.7pt;
+    color: var(--slate);
+    line-height: 1.45;
+  }
+
+  /* Comparison Table highlights */
+  .cmp-good { color: var(--teal); font-weight: 600; }
+  .cmp-weak { color: var(--crimson); }
+  .cmp-mid { color: var(--amber); }
+
+  .page-break { break-before: page; page-break-before: always; }
+
+  .footer-note {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 7.6pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .paper-nav { display:flex; gap:1.5rem; margin-bottom:1rem; }
+  .paper-nav a { color:#115e59; text-underline-offset:.2rem; }
+  @media screen and (max-width:650px) {
+    .page-wrap { padding:1rem; margin:0; }
+    .hero-meta,.kpi-grid,.formula-grid { display:grid; grid-template-columns:minmax(0,1fr); }
+    .f-eq, .footer-note, code { overflow-wrap:anywhere; }
+    .footer-note { flex-wrap:wrap; gap:.45rem; }
+    .paper-table { overflow-x:auto; }
+    .paper-table table { min-width:38rem; }
+  }
+  @media print { .paper-nav { display:none; } }
+</style>
+
+</head>
+<body>
+<div class="page-wrap"><nav class="paper-nav" aria-label="白皮书导航"><a href="index.html">← 作品展厅</a><a href="Investment_Ledger_Whitepaper.pdf">PDF ↗</a></nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-kicker">INVESTMENT LEDGER · ARCHITECTURE &amp; CAPABILITY WHITEPAPER</div>
+    <h1>Investment Ledger：能力全景、计算逻辑与严谨性白皮书</h1>
+    <p class="hero-sub">
+      一套以「确定性 Python 计算内核 + 原始披露机器回对 + 严格证据分级 + 零侵入薄渲染」构建的机构级 AI 投研操作系统。<br>
+      不靠大模型手算或泛泛总结，而是让代码接管所有算术、估值、口径勾稽与风控门禁，把大模型的全部脑力释放给商业穿透与反方思辨。
+    </p>
+    <div class="hero-meta">
+      <span><strong>版本</strong>：公开架构与能力概览</span>
+      <span><strong>覆盖市场</strong>：美股 · A 股 · 中美跨资产宏观（港股候选）</span>
+      <span><strong>Lite 运行时</strong>：Python 3.11+ 标准库，离线可跑</span>
+      <span><strong>用途</strong>：研究与工程演示，非投资建议</span>
+    </div>
+  </div>
+
+  <div class="callout"><strong>公开版范围</strong> · Apache-2.0 Lite 提供冻结价格快照、基础财报勾稽、反向 DCF、经营情景赔率、公开信源配置盘点和薄渲染。下列完整系统能力包含商业 Pro 的原件核验、专题引擎和交付门禁。案例为历史演示。</div>
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-num">6 域 · 22 项</div>
+      <div class="kpi-label">完整系统 · 细分投研能力</div>
+      <div class="kpi-desc">覆盖信源、三表解剖、估值赔率、宏观冲击与风控出版全链路</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">10 引擎 · 36 模块</div>
+      <div class="kpi-label">Pro · 确定性 Python 代码底座</div>
+      <div class="kpi-desc"><code>nl.py</code> 10 大子命令 + 36 个 <code>engine/*.py</code> + 33 个工具脚本</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">P0–P2 双层溯源</div>
+      <div class="kpi-label">Pro · 分层证据回对</div>
+      <div class="kpi-desc">原件 SHA-256 绑定、L1 锚定数零容忍复算、禁时间穿越</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">40 份方法规范</div>
+      <div class="kpi-label">可复用买方投研知识库</div>
+      <div class="kpi-desc">沉淀自 71 轮实战复盘与百篇顶级研报的会计与估值边界</div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE DIAGRAM -->
+  <div class="diagram-box">
+    <svg viewBox="0 0 880 154" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L8,5 L0,9 z" fill="#486581"/>
+        </marker>
+      </defs>
+      <!-- Layer 1 -->
+      <rect x="6" y="10" width="194" height="134" rx="7" fill="#f0f6fc" stroke="#9fb3c8" stroke-width="1.2"/>
+      <rect x="6" y="10" width="194" height="24" rx="7" fill="#102a43"/>
+      <text x="103" y="26" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">① 四层信源与原件核验</text>
+      <text x="16" y="51" fill="#1f2933" font-size="9">• 宿主 MCP / 本地库自动盘点</text>
+      <text x="16" y="68" fill="#1f2933" font-size="9">• P0 官方财报 PDF/HTM 直读</text>
+      <text x="16" y="85" fill="#1f2933" font-size="9">• 业绩会实录 + 卖方分歧光谱</text>
+      <text x="16" y="102" fill="#1f2933" font-size="9">• 行业高频 + 同业横向对照</text>
+      <text x="16" y="124" fill="#115e59" font-size="8.5" font-weight="700">输出：SHA-256 绑定 P0/P1/P2</text>
+
+      <line x1="200" y1="77" x2="226" y2="77" stroke="#486581" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Layer 2 -->
+      <rect x="230" y="10" width="218" height="134" rx="7" fill="#f0fdfa" stroke="#81e6d9" stroke-width="1.2"/>
+      <rect x="230" y="10" width="218" height="24" rx="7" fill="#115e59"/>
+      <text x="339" y="26" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">② 确定性计算内核（nl.py）</text>
+      <text x="240" y="51" fill="#1f2933" font-size="9">• M7 三表勾稽与 F01–F11 公式库</text>
+      <text x="240" y="68" fill="#1f2933" font-size="9">• DCF 二分反算隐含增速 g / 终局 L</text>
+      <text x="240" y="85" fill="#1f2933" font-size="9">• 三档经营情景赔率 + 2∶1 安全边际</text>
+      <text x="240" y="102" fill="#1f2933" font-size="9">• 行业 / 宏观 / 冲击 / 生物医药 rNPV</text>
+      <text x="240" y="124" fill="#115e59" font-size="8.5" font-weight="700">原则：纯标准库 · 缺值返 None 不当 0</text>
+
+      <line x1="448" y1="77" x2="474" y2="77" stroke="#486581" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Layer 3 -->
+      <rect x="478" y="10" width="194" height="134" rx="7" fill="#fffbeb" stroke="#f6ad55" stroke-width="1.2"/>
+      <rect x="478" y="10" width="194" height="24" rx="7" fill="#975a16"/>
+      <text x="575" y="26" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">③ 审计风控与反方冷读</text>
+      <text x="488" y="51" fill="#1f2933" font-size="9">• L1 锚定数零容忍复算防漂移</text>
+      <text x="488" y="68" fill="#1f2933" font-size="9">• L2 派生算术放行、不卡文风</text>
+      <text x="488" y="85" fill="#1f2933" font-size="9">• 拦截时间穿越 / 方向写反 / 伪造</text>
+      <text x="488" y="102" fill="#1f2933" font-size="9">• 基金经理单轮独立盲审冷读</text>
+      <text x="488" y="124" fill="#9b2c2c" font-size="8.5" font-weight="700">底线：无依据不编数 · 缺口必明示</text>
+
+      <line x1="672" y1="77" x2="698" y2="77" stroke="#486581" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Layer 4 -->
+      <rect x="702" y="10" width="172" height="134" rx="7" fill="#f5f7fa" stroke="#bcccdc" stroke-width="1.2"/>
+      <rect x="702" y="10" width="172" height="24" rx="7" fill="#1e3a5f"/>
+      <text x="788" y="26" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">④ 零侵入薄渲染出版</text>
+      <text x="712" y="51" fill="#1f2933" font-size="9">• 自由结构深研（不填死模板）</text>
+      <text x="712" y="68" fill="#1f2933" font-size="9">• 开篇 1 屏 PM 3 分钟结论区</text>
+      <text x="712" y="85" fill="#1f2933" font-size="9">• 内嵌离线矢量 ECharts 图谱</text>
+      <text x="712" y="102" fill="#1f2933" font-size="9">• 自然分页高清 HTML / PDF</text>
+      <text x="712" y="124" fill="#1e3a5f" font-size="8.5" font-weight="700">交付：报告与复核记录</text>
+    </svg>
+    <div class="diagram-cap">图 1｜Investment Ledger 四层解耦架构：底层重算与审计极严、顶层写作与结构极自由</div>
+  </div>
+
+  <!-- SECTION 1: OVERVIEW MATRIX -->
+  <h2><span class="sec-no">01</span>六大能力域 · 22 项细分能力总览</h2>
+  <p>
+    Investment Ledger 将传统买方深度研究拆解为 <strong>6 个正交能力域、22 个可独立调用和复算的细分模块</strong>。每一项能力均对应明确的代码实现与方法契约，在冻结输入、模型与运行环境下重放计算。
+  </p>
+
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th style="width:15%">能力域</th>
+        <th style="width:27%">包含细分能力（共 22 项）</th>
+        <th style="width:26%">公开入口或能力范围</th>
+        <th style="width:32%">解决的投研核心问题</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A. 信源与证据治理</strong></td>
+        <td>A1 宿主盘点与四层雷达 · A2 原件机器回对 · A3 证据分级隔离</td>
+        <td><code>nl.py sources discover</code> · Pro 原件核验与证据治理</td>
+        <td>打通新机可用数据与多维分歧源，阻止转录错数、假指引和低级信源污染模型</td>
+      </tr>
+      <tr>
+        <td><strong>B. 财报解剖与勾稽</strong></td>
+        <td>B1 M7 三表勾稽 · B2 F01–F11 公式库 · B3 跨市场会计去噪 · B4 无 eval 公式校验</td>
+        <td><code>nl.py earnings</code> · Pro 财务解剖与完整回对</td>
+        <td>用统一算术解剖收入真伪、毛利增量、利润质量、金融现金噪音与全口径负债</td>
+      </tr>
+      <tr>
+        <td><strong>C. 现价反算与赔率</strong></td>
+        <td>C1 统一 DCF 反算 L · C2 现价隐含增长矩阵 · C3 经营情景赔率与 2∶1 安全边际 · C4 权益桥双口径</td>
+        <td><code>nl.py snapshot</code> / <code>nl.py expectations</code> · Pro 扩展估值</td>
+        <td>先算清市场已定价了多少增长，再用真实经营分叉算出盈亏比、打平胜率与击球价格带</td>
+      </tr>
+      <tr>
+        <td><strong>D. 推理与叙事追踪</strong></td>
+        <td>D1 竞争性假说树 · D2 三层收益 OLS 拆解 · D3 只追加叙事账本 · D4 IC Memo 与证伪信号</td>
+        <td>Pro 竞争性假说、市场归因与叙事跟踪</td>
+        <td>把直觉变成可复算的因果链与长期预测记录，量化拆解大盘/行业/个股驱动</td>
+      </tr>
+      <tr>
+        <td><strong>E. 跨资产与专题引擎</strong></td>
+        <td>E1 行业横截面错位 · E2 基本面筛选 · E3 跨行业冲击桥 · E4 中美宏观计算 · E5 生物医药 rNPV 与市场复盘</td>
+        <td>Pro 行业、宏观、冲击与生物医药专题</td>
+        <td>一套框架横向覆盖行业选股、政策/关税冲击、大类资产宏观、医药管线与日/周复盘</td>
+      </tr>
+      <tr>
+        <td><strong>F. 审计风控与出版</strong></td>
+        <td>F1 分层溯源与独立冷读 · F2 零侵入薄渲染与离线矢量 ECharts</td>
+        <td>Lite HTML 渲染 · Pro 完整出版审核</td>
+        <td>零容忍拦截硬伤的同时解放中文锋芒，一键交付断网可看的机构级 HTML 与 PDF</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- SECTION 2: DETAILED BREAKDOWN -->
+  <h2 class="page-break"><span class="sec-no">02</span>细分能力逐项拆解：计算逻辑 · 严谨性 · 独特性</h2>
+
+  <!-- DOMAIN A -->
+  <h3>A. 信源雷达、原件核验与证据治理（3 项）</h3>
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th class="col-id">细分能力与模块</th>
+        <th class="col-logic">计算 / 工程逻辑</th>
+        <th class="col-rigor">严谨性机制</th>
+        <th class="col-unique">独特性（壁垒所在）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-id">
+          A1. 宿主信源盘点与四层覆盖雷达
+          <span class="mod-code">Lite 公开配置盘点 · Pro 信源路由</span>
+        </td>
+        <td class="col-logic">
+          只读解析宿主 MCP 配置与本地目录，按研究任务自动匹配四层信源：① 官方 P0 财报公告；② 业绩会/股东会实录；③ 卖方投行研报与一致预期光谱（公开披露与合规研究检索）；④ 产业高频与同业对照；生成 <code>source_coverage.json</code> 路由回执。
+        </td>
+        <td class="col-rigor">
+          仅投影脱敏公开元数据，<strong>严禁读取凭据或改写宿主配置</strong>；待核候选须现场验通方可入正式路由；未命中须如实记明已查入口与检索词，禁止静默跳过。
+        </td>
+        <td class="col-unique">
+          自带零注册免费 MCP 模板且能自动发现新机商业/本地好源；彻底打破“只看财报不看市场分歧”的闭门模式。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          A2. 公告原件机器逐行回对（P1→P0）
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          读取 SEC 10-K/10-Q/8-K（HTML/XBRL）或巨潮/交易所 PDF（经 <code>pdftotext</code>），对 <code>statements.csv</code> 中每一行科目执行中文/英文会计科目词元匹配、期间规范化与量级缩放回对，输出逐行 <code>verified / mismatch / unit_suspect</code> 核验报告。
+        </td>
+        <td class="col-rigor">
+          <strong>核验只认原件 SHA-256 与官方 URL</strong>，不认“看起来像”的二手摘要；第三方市场数据转录最高仅定 P1，只有回对原件 <code>verified</code> 后才准晋级 P0。
+        </td>
+        <td class="col-unique">
+          从根源杜绝财务数据接口常见的“重列漏更新、千/百万单位错位、单季与累计混用”等隐蔽脏数据。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          A3. 四级证据隔离与单位防混
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          将全部事实与观点强制分类：<strong>P0</strong> 官方原件、<strong>P1</strong> 合格结构化转录/聚合日收盘、<strong>P1-IB</strong> 外资投行可定位行业事实、<strong>P2</strong> 卖方预测/目标价/媒体转引；单位层严格显式标注 <code>CNY_100m</code> / <code>USD_bn</code> 并回对 <code>股价 × 股数 = 同币种市值</code>。
+        </td>
+        <td class="col-rigor">
+          禁止将 P2 卖方预测虚抬为公司指引或 P0 事实；前瞻指引无 P0/P1 原件直接拦截；禁止不同来源拼接“半真半假”的混合口径。
+        </td>
+        <td class="col-unique">
+          既不排斥卖方研报看分歧，又保证所有估值算力锚定在干净事实之上——实现“广收观点、严控算基”。
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- DOMAIN B -->
+  <h3>B. 财报解剖、三表勾稽与固定公式库（4 项）</h3>
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th class="col-id">细分能力与模块</th>
+        <th class="col-logic">计算 / 工程逻辑</th>
+        <th class="col-rigor">严谨性机制</th>
+        <th class="col-unique">独特性（壁垒所在）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-id">
+          B1. M7 财报三表勾稽与预期差归因
+          <span class="mod-code">Lite 三项基础勾稽 · Pro 扩展财务核验</span>
+        </td>
+        <td class="col-logic">
+          读取利润表、资产负债表、现金流量表与指引台账，执行四项核心勾稽（净利润→OCF 质量、单季由累计倒挤核验、分部加总闭合、股本×价格=市值）；并比对财报前后收盘价与一致预期修订，用对数收益分解「盈利驱动 vs 估值重估」。
+        </td>
+        <td class="col-rigor">
+          严格要求财报前预期须在首次业绩公开前真实可得，严防时间穿越；无同源前后快照时自动降级为「归因未识别」，绝不硬套事后共识解释早先涨幅。
+        </td>
+        <td class="col-unique">
+          单条命令自动跑完财报初审、勾稽体检与事件窗口拆解，把研究员从重复搬运 Excel 的体力活中解放出来。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          B2. F01–F11 固定财务解剖公式库
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          内置 20+ 标准化财务解剖函数：<strong>增量毛利率</strong>（Δ毛利÷Δ收入）、去并购 DSO、递延收入覆盖月数、全口径 CapEx（现金购建+应付 PPE+融资购置）、经济稀释（区分优先股转换）、完整 <strong>EPS 桥</strong>（OI/非经/税率/优先股/股数）、预付调整 OCF/FCF、加回项占比、重要性过滤。
+        </td>
+        <td class="col-rigor">
+          <strong>铁律「缺失返回 <code>None</code>，绝不默当 <code>0</code>」</strong>（如未披露并购应收或预付变动时不强算）；<code>0</code> 仅代表官方明示披露为零；不烧钱公司不强算 Runway。
+        </td>
+        <td class="col-unique">
+          把顶级买方研究员最锋利的“七把解剖刀”固化为代码：一眼识破增收不增利、假现金流暴涨、稀释掩盖与费用重分类。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          B3. 跨市场会计适配与金融噪音去噪
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          针对 A 股与美股差异精准适配：A 股强制锁定单季/累计、归母与扣非、<strong>合口径应收</strong>（应收账款+应收款项融资）、<strong>财务公司四项现金调节</strong>（客户存款/贷款/央行同业/拆出资金）还原主业 OCF；全口径有息负债强制含短借+长借+债券+一年内到期+租赁负债。
+        </td>
+        <td class="col-rigor">
+          自动检查 A 股必采科目缺口与有息负债漏项（防低估杠杆 30%+）；区分窄口径净现金与广义类现金上限，并强制扣减已宣告尚未派发的现金分红。
+        </td>
+        <td class="col-unique">
+          深度懂中国财报实务——能自动剥离茅台式财务公司 200 亿级同业摆动，避免把金融资金迁移误读成卖酒回款。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          B4. 安全无 <code>eval</code> 派生公式引擎
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          通过 Python AST 白名单解析器执行四则运算与派生行校验，将账本中所有派生指标（如核心经营利润、净现金、增减差额）以声明式公式显式求值并与正文核对。
+        </td>
+        <td class="col-rigor">
+          禁用 <code>eval</code>、函数调用与属性访问；派生行输入缺失或公式不闭合时即时阻断报错。
+        </td>
+        <td class="col-unique">
+          让每一项二次算术推导都有机器可复核的公式链条，兼顾安全性与审计透明度。
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- DOMAIN C -->
+  <h3>C. 现价反算、经营情景赔率与安全边际（4 项）</h3>
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th class="col-id">细分能力与模块</th>
+        <th class="col-logic">计算 / 工程逻辑</th>
+        <th class="col-rigor">严谨性机制</th>
+        <th class="col-unique">独特性（壁垒所在）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-id">
+          C1. 股权利润代理与反算稳态利润 L
+          <span class="mod-code">Pro · 股权利润代理模型</span>
+        </td>
+        <td class="col-logic">
+          前 <code>k</code>（1–3）年取近端一致预期，过渡期 <code>n</code> 年等比增速过渡至稳态利润 <code>L</code>，以归母利润作股权现金代理，<code>r</code> 为权益折现率，股权终值 <code>TV = L(1+g)/(r-g) × (1 - g/ROE_inc)</code>；给定普通股市值，用 <strong>200 轮单调二分法</strong> 精确反求隐含终局利润 <code>L</code> 与 <code>L/E0</code> 倍数，并用「天花板倍数 m × 折现率 r」独立交叉校验。
+        </td>
+        <td class="col-rigor">
+          强制 <code>g &lt; r</code>、<code>ROE_inc &gt; g</code>；使用 <code>FCF</code> 口径时禁止再传 <code>terminal_roe</code> 防止双重扣减再投资；亏损或无解时显式返 <code>None</code> 不硬编。
+        </td>
+        <td class="col-unique">
+          不拍脑袋预测目标价，而是先反向翻译“今天的股价到底在押注未来多大的利润体量”，把估值变成可证伪的商业门槛。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          C2. 现价隐含增长矩阵（Reverse DCF）
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          以标准化税后核心经营利润为起点，固定显性期利润转现金比例与稳态再投资规则，在 <strong>3 档折现率（如 7%/8%/9% 或 8%/9%/10%）</strong> 下反算现价隐含的未来 5–7 年复合增速 <code>g</code>、首个稳态年利润及终值占比，并横向对照历史增速、主业内生增速与市场预期。
+        </td>
+        <td class="col-rigor">
+          所有时间锚绑定估值截点与 SHA-256；不同口径的机构归母预测拒绝强行叠进税后经营利润反算图。
+        </td>
+        <td class="col-unique">
+          直接把估值翻译成投资人最直觉的语言：“原有业务自然增长就能撑住多少？现价额外要求多少新增长溢价？”
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          C3. 经营情景赔率与 1.5∶1 / 2.0∶1 安全边际反推
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          以 <strong>Decimal 高精度</strong> 跑通三条真实经营路径（悲观/基准/乐观各自独立的收入增速、EBIT 率、折旧、CapEx、营运资本），得出 <code>V_bear / V_base / V_bull</code>；计算盈亏比 <code>U/D</code>、数学打平胜率 <code>p* = D/(U+D)</code>、5 档期望收益敏感性，并闭式反推赔率达到 <strong>1.5∶1（打平 40%）与 2.0∶1（打平 33.3%）的临界股价</strong>。
+        </td>
+        <td class="col-rigor">
+          严禁“固定经营路径只改 WACC”假造赔率；强制区分“数学打平点”与“AI 主观胜率评估（非统计频率）”；要求单列极端尾部压力测试；所有核心驱动须绑定历史实绩锚点与理由。
+        </td>
+        <td class="col-unique">
+          既严守“不发个性化买卖指令”的合规底线，又直接给投委会交出可拍板的<strong>条件估值带与高赔率击球价格区</strong>。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          C4. 权益桥净现金双口径与含权配对
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          按 <code>企业价值 + 超额现金 − 全口径金融负债 + 非经营资产 − 少数股东与优先索取权</code> 构建普通股价值；采用最新已核财报窄口径净现金入主桥，同步计算广义类现金上限与剥离财务公司资金下限敏感性；对除权日前已宣告分红，同时提供含息与理论除息同口径配对。
+        </td>
+        <td class="col-rigor">
+          强制扣除已宣告未派发现金股息；防止把同一笔分红既当现金加进价值又拿含息价对比造成双算；校验全部来源日期不得晚于估值日。
+        </td>
+        <td class="col-unique">
+          彻底解决现金牛公司（如茅台、科技巨头）估值中“现金被粗暴归零”或“财务公司存款被盲目全算”的两极失真。
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- DOMAIN D -->
+  <h3>D. 深度推理、叙事归因与价格行为追踪（4 项）</h3>
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th class="col-id">细分能力与模块</th>
+        <th class="col-logic">计算 / 工程逻辑</th>
+        <th class="col-rigor">严谨性机制</th>
+        <th class="col-unique">独特性（壁垒所在）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-id">
+          D1. 写作前研究推导与竞争性假说树
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          在动笔写报告前，先以结构化 JSON 跑通历史利润桥/现金桥（检查残差闭合）、前瞻盈利驱动分解、现金转换桥、竞争性假说（至少两条替代解释）与情景价格门槛；输出可复算推理底稿。
+        </td>
+        <td class="col-rigor">
+          每一条前瞻驱动必须挂靠已核历史观测 ID 与经济理由；任何日期晚于估值日的观测直接拦截；强制输出未覆盖项清单。
+        </td>
+        <td class="col-unique">
+          强制 AI <strong>“先算清、想透、辩驳完，再动笔”</strong>，彻底告别先写结论再找数字凑数的确认偏误。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          D2. 短窗三层收益归因（OLS 拆解）
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          输入日收益序列（大盘指数、行业 ETF、目标个股），在估计窗内以标准库 OLS 回归求 β 与残差，将目标日个股涨跌精准分解为 <strong>大盘叙事 + 行业叙事 + 公司独立叙事</strong> 三层贡献，并附 R² 与可信度标记。
+        </td>
+        <td class="col-rigor">
+          样本窗不足或行业与大盘高度共线性时自动降级可信度标记，避免把贝塔波动误判成公司基本面阿尔法。
+        </td>
+        <td class="col-unique">
+          回答财报季最关键的问题：“今天股价大涨 5%，到底是大盘带飞、板块共振，还是市场真的在重估这家公司？”
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          D3. 只追加叙事账本与低频事件回放
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          为每只跟踪标的维护 <code>ledger/{TICKER}.csv</code> 只追加历史水位账本：记录每次快照的股价、隐含 L（M1）、与上期对比的预期变化归因（M2），以及信号触发历史与低频事件窗口价格回放。
+        </td>
+        <td class="col-rigor">
+          <strong>Append-only 不可篡改原则</strong>：仅在机检通过且获授权 <code>--write</code> 时追加新行，永不覆盖历史判断，留存完整预测复盘审计轨。
+        </td>
+        <td class="col-unique">
+          赋予 AI 投研罕见的<strong>跨季度长期记忆与自我打脸校准机制</strong>，持续追踪预期差是如何一步步兑现或证伪的。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          D4. 买方投委会研判（IC Memo）与证伪系统
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          要求把近期催化映射到被改写的商业假设，并从 6 大买方维度给出独立判断：护城河 3–5 年演化、管理层资本配置信用、与主流投行共识正面交锋、收益来源与时间节奏、胜率赔率闭环、最强对手盘自我反驳（Steelman）与带量化阈值的双向改判/一票否决线。
+        </td>
+        <td class="col-rigor">
+          严格区隔“已核事实”与“条件研判”；每条证伪信号必须绑定可观测指标、具体阈值、检查时点与改判动作，拒绝空洞的“注意风险”。
+        </td>
+        <td class="col-unique">
+          不是四平八稳的百科总结，而是自带反方攻击与止损改判条件的实战级买方投委会备忘录。
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- DOMAIN E -->
+  <h3>E. 跨资产与垂类专题引擎（5 项）</h3>
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th class="col-id">细分能力与模块</th>
+        <th class="col-logic">计算 / 工程逻辑</th>
+        <th class="col-rigor">严谨性机制</th>
+        <th class="col-unique">独特性（壁垒所在）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-id">
+          E1. 行业全景与横截面错位引擎
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          按事先声明的入选/落选硬门槛构建 20–40 家同口径标的宇宙，统一计算 TTM 归母、单季毛利率环比、OCF/归母、隐含 <code>L/E0</code>，生成<strong>利润份额 vs 隐含 L 份额错位图</strong>、产业链瓶颈表、乘法链单变量弹性表与四档决策分层（核心/弹性/观察/回避，含滞回防抖区间）。
+        </td>
+        <td class="col-rigor">
+          入选与分层规则事前锁死、不得按结论反调；亏损/近零利润标的自动标 <code>n.a.</code> 不参与倍数组横比；落选理由只认门槛、不因缺数偷偷删股。
+        </td>
+        <td class="col-unique">
+          解决行业研究最难的“价值到底停在产业链哪一层”问题——直接定位“财报最强但隐含倍数最低”的真错杀环节。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          E2. 期间感知基本面改善筛选
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          严格对齐报告期与同比/环比窗口（自动校验 <code>previous_year</code> / <code>previous_quarter</code>），对多标的财务边际改善指标做标准化横截面打分与排序，输出机器可追溯筛选底稿。
+        </td>
+        <td class="col-rigor">
+          显式声明“筛选观测不等于因果判断”，不自动越权执行估值或写入账本；屏蔽不同财年截点错位比较。
+        </td>
+        <td class="col-unique">
+          为行业深挖提供零偏见的量化漏斗初筛，兼顾效率与统计纪律。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          E3. 跨行业冲击传导与净影响桥
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          针对关税、能源、补贴、技术颠覆等突发冲击，将影响严格拆分为<strong>存量业务冲击 vs 新增业务弹性</strong>，结合价格转嫁率、替代弹性与成本占比，确定性算出跨行业/个股净盈利影响桥与增速修订幅。
+        </td>
+        <td class="col-rigor">
+          所有传导系数须标注依据来源与上下界敏感性；禁止把单一静态税负或收入敞口简单线性放大成永续利润损失。
+        </td>
+        <td class="col-unique">
+          面对黑天鹅与政策剧变时，快速分清“真受损、假利空、二阶隐性受益者”，而不是跟风情绪化解读。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          E4. 中美宏观与跨资产计算引擎
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          内置确定性宏观算子：美债名义/实际利率与盈亏平衡通胀拆解（bp）、2s10s 期限利差与倒挂监测、<strong>美联储净流动性</strong>（<code>WALCL − TGA − ON RRP</code>）、中国剔除政府债后的<strong>社融脉冲</strong>、联邦基金期货隐含降息 bp、跨资产股/债/汇/商品体制一致性投票计分。
+        </td>
+        <td class="col-rigor">
+          强制统一流量口径与同币种单位；缺失或横盘资产不投方向票，防止拼凑虚假的宏观共振信号。
+        </td>
+        <td class="col-unique">
+          打通“宏观流动性与利率 → 折现率与需求 → 公司盈利与估值”的完整跨资产传导链。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          E5. 生物医药 rNPV/SOTP 与市场复盘
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          医药模型按「地区 × 患者池 × 渗透率 × 净价 × 用药时长 × 上市爬坡曲线 × LoA 临床成功概率」逐年推演管线现金流，输出风险调整 <strong>rNPV、加权情景与 SOTP</strong>；市场复盘引擎则支持美股/A 股日度与周度盘面复盘及暗/亮双主题渲染。
+        </td>
+        <td class="col-rigor">
+          渗透率与爬坡曲线强校验 <code>0..1</code> 区间，患者池/净价/时长非负校验；跨技能路由默认只读校验，独立工作簿审计脚本 工作簿核验流程 复核。
+        </td>
+        <td class="col-unique">
+          补齐传统 DCF 无法覆盖的未盈利创新药管线定价短板，实现从成熟现金牛到前沿 Biotech 的全谱系覆盖。
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- DOMAIN F -->
+  <h3>F. 审计风控门禁与零侵入呈现层（2 项）</h3>
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th class="col-id">细分能力与模块</th>
+        <th class="col-logic">计算 / 工程逻辑</th>
+        <th class="col-rigor">严谨性机制</th>
+        <th class="col-unique">独特性（壁垒所在）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-id">
+          F1. 分层数字溯源、硬伤门禁与独立冷读
+          <span class="mod-code">完整系统能力</span>
+        </td>
+        <td class="col-logic">
+          自动抽取正文中所有阿拉伯与中文数字、货币单位与绑定键，实施<strong>两层溯源</strong>：L1 核心锚定数（财务主表、估值反算、赔率与安全边际、图表点）零容忍复算；L2 合理派生算术（增量毛利、利润桥差额、同业对比）按正文公式或角标放行。机检后再执行单轮基金经理盲审冷读。
+        </td>
+        <td class="col-rigor">
+          拦截 30+ 类硬伤：编造指引、买卖指令、方向写反、时间穿越、金额量级混用、小数精度错误、PDF 链接失效；但不干涉自然中文句式与章节自由排布。
+        </td>
+        <td class="col-unique">
+          用工程化手段根治大模型“胡说八道、算错数、前后打架”的致命顽疾，同时避免了过度模板化对文风的扼杀。
+        </td>
+      </tr>
+      <tr>
+        <td class="col-id">
+          F2. 零侵入薄渲染器与离线矢量 ECharts
+          <span class="mod-code">Lite HTML · Pro 出版流程</span>
+        </td>
+        <td class="col-logic">
+          直接读取自由撰写的单篇 Markdown 研报及文内 <code>```echarts</code> 图表块，自动注入机构排印 CSS、侧边/顶部锚点目录、375px 宽表横滑护栏与<strong>内嵌官方 Apache-2.0 离线矢量 ECharts（SVG 渲染）</strong>，一键经 Chrome 无头自然分页导出高清 PDF。
+        </td>
+        <td class="col-rigor">
+          单文件 HTML 零外部 CDN 请求、断网秒开；不设页数上下限，短表防跨页撕裂；数据标签防压字压线、整数轴去多余 <code>.0</code>、严禁临时目录死链。
+        </td>
+        <td class="col-unique">
+          <strong>“渲染器服从文章，而非文章填 JSON 模板”</strong>——彻底释放分析深度与阅读锋芒，成品兼具买方深度与出版级美感。
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <!-- SECTION 3: CORE FORMULAS -->
+  <h2><span class="sec-no">03</span>核心数学与确定性计算逻辑图鉴</h2>
+  <p>Lite 提供下方的反向企业现金流折现和经营情景赔率。标有 Pro 的公式用于说明完整系统的方法。各项算术均由程序按明确输入和公式计算。</p>
+
+  <div class="formula-grid">
+    <div class="f-card">
+      <div class="f-title"><span class="badge b-navy">Lite · C2</span>现价隐含增长矩阵</div>
+      <div class="f-eq">
+        目标经营价值 = 普通股市值 − 权益桥调整净额<br>
+        FCFF_t = NOPAT_0 × (1+x)^t × 现金转换率<br>
+        TV = NOPAT_N × (1+g) × (1−g/ROIC) / (WACC−g)<br>
+        二分求 x，使折现后的显性期 FCFF 与终值之和等于目标经营价值
+      </div>
+      <div class="f-note">按年末折现，要求 WACC 和终值增量 ROIC 均大于 g。逐折现率重算隐含增速、终值现值占比与回算误差。</div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-title"><span class="badge b-teal">Lite · C3</span>经营情景赔率、打平胜率与 2∶1 临界价</div>
+      <div class="f-eq">
+        上行 U = (V_bull − P)/P ，下行 D = (P − V_bear)/P<br>
+        赔率 R = U / D ；数学打平胜率 p* = D / (U + D)<br>
+        临界价 P_t = (V_bull + R_t·V_bear) / (1 + R_t)
+      </div>
+      <div class="f-note">当 <code>R_target = 1.5</code> 时对应打平胜率 <code>40.0%</code>；<code>R_target = 2.0</code> 时对应 <code>33.3%</code>。P 与两端价值均采用每股口径。现价位于两端之间时才报告两端盈亏比及数学打平权重。</div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-title"><span class="badge b-amber">Pro · B2/B3</span>增量毛利率、去噪 FCF 与无杠杆 ROIC</div>
+      <div class="f-eq">
+        增量毛利率 = Δ毛利 / Δ收入 = (GM_t − GM_{t-1}) / (Rev_t − Rev_{t-1})<br>
+        去噪 OCF = 报表 OCF − Σ(金融/同业净现金贡献)<br>
+        无杠杆 ROIC = 核心 NOPAT / 期均净投入资本<br>
+        窄净现金 = 现金等价物 − 全口径有息负债 − 已宣未付股息
+      </div>
+      <div class="f-note">坚持期均分母防周期扭曲、强制扣减已宣告未付股息防重复计价、缺失明细一律返 <code>None</code> 不静默填 0。</div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-title"><span class="badge b-red">Pro · D2</span>短窗三层收益归因（大盘 / 行业 / 个股）</div>
+      <div class="f-eq">
+        估计窗 OLS：r_sec = α_s + β_s·r_mkt + ε_s<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r_stk = α_i + β_m·r_mkt + β_ind·ε_s + ε_i<br>
+        拆解：大盘 β_m·r_mkt ｜ 行业 β_ind·ε_s ｜ 公司 残差项
+      </div>
+      <div class="f-note">先对行业收益做大盘正交化提取纯行业残差 <code>ε_s</code>，再分解个股单日/短窗涨跌，避免大盘与行业因子共线性污染归因。</div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-title"><span class="badge b-navy">Pro · E4</span>宏观流动性、实际利率与跨市场一致性</div>
+      <div class="f-eq">
+        美联储净流动性 = WALCL − TGA − ON RRP<br>
+        盈亏平衡通胀 = 名义美债收益率 − 同期限 TIPS 实际利率<br>
+        中国社融脉冲 = Δ(剔除政府债后的滚动社融增量 / 名义 GDP)
+      </div>
+      <div class="f-note">利率差异统一以基点（bp）度量；跨市场体制计分中，缺失或横盘资产不参与投票，避免人工凑出伪宏观共识。</div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-title"><span class="badge b-teal">Pro · E5</span>生物医药管线风险调整现值（rNPV）</div>
+      <div class="f-eq">
+        Sales(r,t) = Pool_r × Pen_r × Price_r × Dur_r × Uptake_t<br>
+        rNPV = Σ_t [ LoA_phase · FCFF_t / (1 + WACC)^t ]<br>
+        SOTP = Σ rNPV_assets − 平台费用现值 + 净现金 − 债务
+      </div>
+      <div class="f-note">分地区、分适应症建模，强校验渗透率与爬坡曲线落在 <code>[0, 1]</code>，支持多情景加权与独立 Excel 工作簿审计核验。</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>底层工程哲学（四条不可妥协的严谨底线）：</strong>
+    ① <strong>算术归代码，判断归模型</strong>——任何反算、赔率、勾稽、回归均禁止大模型手算；
+    ② <strong>缺失返 <code>None</code>，绝不默当 <code>0</code></strong>——把“没披露”和“披露为零”从数据结构层彻底隔离；
+    ③ <strong>时点冻结，严防穿越</strong>——估值日之后才发布的财报、分红或卖方预测，一律禁止进入该时点的归因与模型输入；
+    ④ <strong>底稿从严，表达从简</strong>——审计轨迹保留在证据记录中，正文解释驱动、反证和数字口径。
+  </div>
+
+  <!-- SECTION 4: UNIQUENESS COMPARISON -->
+  <h2 class="page-break"><span class="sec-no">04</span>横向对比：研究工作流的差异</h2>
+  <p>下表从六个维度比较常见研究工作流。具体能力取决于实际接入的工具、输入和复核流程。</p>
+
+  <div class="paper-table" tabindex="0" role="region" aria-label="能力对照表"><table>
+    <thead>
+      <tr>
+        <th style="width:15%">对比维度</th>
+        <th style="width:21%">通用大模型直出</th>
+        <th style="width:20%">传统卖方研报</th>
+        <th style="width:18%">常规量化 / 爬虫脚本</th>
+        <th style="width:26%">Investment Ledger（本体系）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>算术确定性与可复算</strong></td>
+        <td class="cmp-weak">模型在文本中给出算式与结果，算术需要单独复核</td>
+        <td class="cmp-mid">人工 Excel 维护，参数黑箱、难以一键按自定义假设重跑</td>
+        <td class="cmp-good">算术准确，但缺乏商业上下文与会计异常识别</td>
+        <td class="cmp-good">纯 Python 标准库确定性求解，全量输入/输出 SHA-256 锁定，随时可重放</td>
+      </tr>
+      <tr>
+        <td><strong>原件核验与证据分级</strong></td>
+        <td class="cmp-weak">易把媒体二手转引、过期旧闻与官方原件混为一谈</td>
+        <td class="cmp-mid">依赖人工抽查，较少逐项披露缺口与口径冲突</td>
+        <td class="cmp-weak">直接信任第三方库字段，常受重列与单位错位污染</td>
+        <td class="cmp-good">P0/P1/P1-IB/P2 严格隔离，支持机器逐行回对 PDF/HTM 公告原件</td>
+      </tr>
+      <tr>
+        <td><strong>时间穿越与逻辑防错</strong></td>
+        <td class="cmp-weak">高频用事后公告解释先前涨跌，容易把大小方向写反</td>
+        <td class="cmp-mid">依赖审稿人经验，偶尔存在事后诸葛亮叙事</td>
+        <td class="cmp-mid">仅能约束字段时间戳，无法检查文字归因逻辑</td>
+        <td class="cmp-good">引擎级校验源日期 ≤ 估值日 + 分层溯源机检 + 独立冷读复审</td>
+      </tr>
+      <tr>
+        <td><strong>估值表达与赔率闭环</strong></td>
+        <td class="cmp-weak">常给拍脑袋单一目标价，或空泛罗列“估值偏高/偏低”</td>
+        <td class="cmp-weak">目标价普遍偏乐观，极少给出下行边界与打平胜率</td>
+        <td class="cmp-mid">停留在历史 PE/PB 分位，无法刻画商业模式跃迁</td>
+        <td class="cmp-good">现价隐含增长矩阵 + 三档经营情景赔率 + 1.5∶1/2.0∶1 安全边际临界价 + 尾部测试</td>
+      </tr>
+      <tr>
+        <td><strong>商业穿透与跨周期记忆</strong></td>
+        <td class="cmp-weak">单次对话结束即遗忘，容易写出四平八稳的通识套话</td>
+        <td class="cmp-mid">偏向叙事乐观，较少主动写“一票否决反证”自我打脸</td>
+        <td class="cmp-weak">无商业推理能力，无法拆解渠道腾挪或竞争性解释</td>
+        <td class="cmp-good">内置七把财务解剖刀 + 竞争性假说 + 只追加历史水位账本 + 强反方 Steelman</td>
+      </tr>
+      <tr>
+        <td><strong>部署灵活性与出版交付</strong></td>
+        <td class="cmp-mid">仅输出普通聊天文本，难直接进投委会材料</td>
+        <td class="cmp-mid">排版和交付周期因机构与流程而异</td>
+        <td class="cmp-weak">仅输出 CSV / 图表碎片，缺乏完整阅读体验</td>
+        <td class="cmp-good">单包自包含免配置离线可跑，零侵入薄渲染一键交付离线矢量 ECharts HTML 与高清 PDF</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="footer-note">
+    <span>公开架构白皮书 · Lite 试跑与历史公开样例见作品展厅</span>
+    <span>Investment Ledger · 公开方法演示 · 非投资建议</span>
+  </div>
+
+</div>
+</body>
+</html>

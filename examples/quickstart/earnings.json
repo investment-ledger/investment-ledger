@@ -1,0 +1,21 @@
+{
+  "period": "Synthetic FY2025",
+  "currency": "USD",
+  "amount_scale": "million",
+  "tolerance": 0,
+  "amounts": {
+    "revenue": 2000,
+    "cost_of_revenue": 1050,
+    "gross_profit": 950,
+    "assets": 3500,
+    "liabilities": 1450,
+    "equity": 2050,
+    "opening_cash": 400,
+    "operating_cash_flow": 410,
+    "investing_cash_flow": -210,
+    "financing_cash_flow": -60,
+    "cash_fx_and_other": -5,
+    "closing_cash": 535,
+    "cash_capex": 180
+  }
+}

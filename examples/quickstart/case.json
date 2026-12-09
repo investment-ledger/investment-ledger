@@ -1,0 +1,26 @@
+{
+  "company": "ExampleCo (synthetic)",
+  "mark": {
+    "as_of": "2026-01-05",
+    "currency": "USD",
+    "price": 70,
+    "shares_outstanding": 100,
+    "share_scale": "million",
+    "amount_scale": "million"
+  },
+  "dcf": {
+    "current_nopat": 390,
+    "fcff_conversion": 0.70,
+    "equity_bridge": 200,
+    "years": 5,
+    "waccs": [0.08, 0.10, 0.12],
+    "terminal_growth": 0.025,
+    "terminal_roic": 0.15
+  },
+  "operating_scenarios": {
+    "wacc": 0.10,
+    "bear": {"nopat_growth": 0.02, "fcff_conversion": 0.60},
+    "base": {"nopat_growth": 0.10, "fcff_conversion": 0.70},
+    "bull": {"nopat_growth": 0.19, "fcff_conversion": 0.78}
+  }
+}
