@@ -6,6 +6,8 @@
 
 **确定性 AI 股票投研引擎。** Python 负责财务算术、反向 DCF 和经营情景赔率。大模型分析业务、解释假设并提出最强反方论证。
 
+[下载 Lite v0.1.0 源码 ZIP](https://github.com/investment-ledger/investment-ledger/archive/refs/tags/v0.1.0.zip) · [离线快速开始](#60-秒快速开始)
+
 ## 在线作品展厅
 
 [打开 GitHub Pages 展厅][showcase] · [贵州茅台](docs/showcase/moutai.html) · [Meta Platforms（英文）](docs/showcase/meta.html) · [能力白皮书](docs/whitepaper.html) · [PDF](docs/Investment_Ledger_Whitepaper.pdf)

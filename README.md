@@ -6,6 +6,8 @@
 
 **Deterministic AI equity research engine.** Python computes the financial math, reverse DCF and payoff odds. The LLM investigates the business, explains the assumptions and develops the strongest countercase.
 
+[Download Lite v0.1.0 ZIP](https://github.com/investment-ledger/investment-ledger/archive/refs/tags/v0.1.0.zip) · [Run the offline Quickstart](#60-second-quickstart)
+
 ## Live Showcase
 
 [Open the GitHub Pages showcase][showcase] · [Kweichow Moutai (Chinese)](docs/showcase/moutai.html) · [Meta Platforms (English)](docs/showcase/meta.html) · [Whitepaper](docs/whitepaper.html) · [PDF](docs/Investment_Ledger_Whitepaper.pdf)
