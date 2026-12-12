@@ -4,19 +4,19 @@
 
 # Investment Ledger
 
-**Deterministic AI equity research engine.** Python computes the financial math, reverse DCF and payoff odds. The LLM investigates the business, explains the assumptions and develops the strongest countercase.
+**Deterministic equity research engine.** Python computes financial metrics, path-aligned reverse DCF and conditional payoff thresholds. The LLM investigates the business, explains the assumptions and develops the strongest countercase.
 
-[Download Lite v0.1.0 ZIP](https://github.com/investment-ledger/investment-ledger/archive/refs/tags/v0.1.0.zip) · [Run the offline Quickstart](#60-second-quickstart)
+[Download Lite source ZIP](https://github.com/investment-ledger/investment-ledger/archive/refs/heads/main.zip) · [Run the offline Quickstart](#60-second-quickstart)
 
 ## Live Showcase
 
-[Open the GitHub Pages showcase][showcase] · [Kweichow Moutai (Chinese)](docs/showcase/moutai.html) · [Meta Platforms (English)](docs/showcase/meta.html) · [Whitepaper](docs/whitepaper.html) · [PDF](docs/Investment_Ledger_Whitepaper.pdf)
+[Open the GitHub Pages showcase][showcase] · [Kweichow Moutai (Chinese)](docs/showcase/moutai.html) · [Meta Platforms (English)](docs/showcase/meta.html) · [Intel (Chinese)](docs/showcase/intel.html) · [Whitepaper](docs/whitepaper.html) · [PDF](docs/Investment_Ledger_Whitepaper.pdf)
 
-[![Moutai and Meta public case studies with price-implied growth and operating-scenario payoffs](assets/showcase-charts.png)][showcase]
+[![Valuation and operating charts from the Intel, Moutai and Meta case studies](assets/showcase-charts.png)][showcase]
 
-The two studies are historical, sanitized public editions. They demonstrate how operating narratives, point-in-time inputs and valuation sensitivities fit together.
+The public showcases pair operating drivers with dated inputs and conditional valuations. Intel uses public disclosures and an illustrative reference price.
 
-![Opening views of the sanitized Moutai r72 and Meta r68 case studies](assets/showcase-first-screens.png)
+![Opening views of the Intel, Moutai and Meta showcases](assets/showcase-first-screens.png)
 
 ![Four-layer architecture: evidence, deterministic calculation, research judgment and publication](assets/architecture.png)
 
@@ -36,12 +36,16 @@ The two studies are historical, sanitized public editions. They demonstrate how 
 From the repository root with Python 3.11 or later. Standard library only, no `pip install`, network access or API key.
 
 ```sh
-python3 nl.py snapshot --input examples/quickstart/case.json
-python3 nl.py expectations --input examples/quickstart/case.json --output out/expectations.json
-python3 tools/render_research.py --input out/expectations.json --output out/research.html
+python3 nl.py calc examples/quickstart/calc_input.json
+python3 nl.py metrics batch --json examples/quickstart/metrics_batch.json
+python3 tools/render_research.py examples/quickstart/report.md --out-dir out/demo
 ```
 
-The synthetic mark is **USD 70.00**, with **USD 7,000.00 million** in equity capitalization. At WACC of 8%, 10% and 12%, implied annual NOPAT growth is **5.97%, 13.88% and 20.64%**. The modeled upside/downside ratio is **0.61∶1**, with a **62.10%** binary break-even bull weight. The **1.5∶1** and **2.0∶1** thresholds are **USD 59.97** and **USD 56.95** per share. Open `out/research.html` directly in a browser.
+The first command emits three operating valuations, a path-aligned reverse DCF, two 3×3 sensitivity matrices and sanity warnings. The fictional bear case shows zero cash tax in its first-year loss. The batch reproduces eight metrics, including a **36-day cash conversion cycle**, **USD 51 million denoised free cash flow** and **12% ROIC**. Use `nl.py metrics roic --help` for a single metric's inputs.
+
+Open `out/demo/report.html` locally. Its ECharts bundle and SVG rendering run offline. To check 1280px and 390px layouts, run `python3 tools/check_visual.py --html out/demo/report.html` on macOS or Linux with Chrome/Chromium. Add `--pdf` to the renderer for a print edition. Pass the PDF to `check_visual.py --pdf` to export six-page PNG contact sheets with `pdftoppm`.
+
+The original `snapshot`, `expectations`, and JSON-to-HTML commands are documented in [Architecture](references/architecture.md).
 
 ```sh
 python3 nl.py earnings --input examples/quickstart/earnings.json
@@ -57,8 +61,8 @@ python3 nl.py sources discover --mcp-config config/free-mcp.example.json
 | Research methodology | Four-step workflow and three introductory guides | 40 buy-side methodology guides |
 | Evidence | Public MCP inventory and explicit sample inputs | Line-level original filing PDF readback and tiered provenance |
 | Checks | Basic statement reconciliation and valuation backcheck | 30+ publication and research gates |
-| Models | Reverse DCF, operating-scenario odds and payoff thresholds | Sector, macro, shock and biopharma engines |
-| Packaging | Standard-library CLI and Lite Skill | Self-contained deployment bundles for supported MCP hosts |
+| Models | Path-aligned reverse DCF, 3×3 sensitivities and batch financial metrics | Sector, macro, shock and biopharma engines |
+| Packaging | Standard-library CLI, offline SVG rendering and Lite Skill | Self-contained deployment bundles for supported MCP hosts |
 | Team integration | Config example for free public MCP sources | Custom private data sources and team integration |
 
 ## Commercial / Pro & Contact

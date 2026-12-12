@@ -1,0 +1,14 @@
+{
+  "cash_cycle": {"metric": "working_capital_cycle", "inputs": {"ar_begin": 85, "ar_end": 95, "inventory_end": 120, "ap_end": 100, "revenue": 300, "cogs": 200, "days": 90}},
+  "liquidity": {"metric": "adjusted_liquidity", "inputs": {"current_assets": 350, "current_liabilities": 250, "extra_liquid_assets": 50, "bill_financing_liabilities": 20}},
+  "clean_fcf": {"metric": "fcf_denoise", "inputs": {"ocf": 100, "capex_cash": 35, "ocf_adjustments": {"customer_prepayment": 16, "timing": -2}}},
+  "capital_returns": {"metric": "roic", "inputs": {"nopat": 24, "invested_capital_begin": 160, "invested_capital_end": 240}},
+  "equity_returns": {"metric": "dupont_roe", "inputs": {"net_income": 12, "revenue": 150, "assets_begin": 180, "assets_end": 220, "equity_begin": 70, "equity_end": 90}},
+  "incremental_margin": {"metric": "incremental_gm", "inputs": {"revenue": 150, "revenue_prior": 125, "gross_profit": 63, "gross_profit_prior": 50}},
+  "eps_change": {
+    "metric": "eps_bridge",
+    "inputs": {"c0": {"oi": 12, "nonop": -2, "tax": 0.25, "pref": 0, "shares": 5},
+               "c1": {"oi": 15, "nonop": -1, "tax": 0.25, "pref": 0, "shares": 6}}
+  },
+  "loss_to_profit": {"metric": "pct_change", "inputs": {"new": 5, "old": -10}}
+}

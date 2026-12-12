@@ -53,12 +53,14 @@ h1 em { font-weight: 400; color: #2f624a }
 .section-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: 1rem }
 h2 { font-weight: 500; font-size: clamp(1.85rem, 3.4vw, 2.65rem); letter-spacing: -.032em; margin-bottom: .35rem }
 .section-title p, .mid p, .pro p { margin-bottom: 0; color: var(--soft-ink) }
-.case-grid { display: grid; gap: 1.35rem; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.case-grid { display: grid; gap: 1.35rem; grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .case { background: var(--light); border: 1px solid var(--line) }
 .case-cover { min-height: 150px; padding: 1.2rem; display: grid; align-content: space-between; isolation: isolate; overflow: hidden; position: relative; text-decoration: none }
 .case-cover:hover .case-label { text-decoration: underline; text-underline-offset: .18em }
 .case-cover.moutai { color: #fff2d8; background: #522d26 }
 .case-cover.meta { color: #e9f7ef; background: #164152 }
+.case-cover.intel { color: #eef6ff; background: #1d365b }
+.case-cover.intel .bars i { background: #8cb9dc }
 .ticker { color: inherit }
 .case-label { font: 500 clamp(1.8rem, 3.6vw, 2.9rem)/1.05 Georgia, "PingFang SC", serif; letter-spacing: -.025em }
 .case-art { position: absolute; inset: .6rem -.6rem -.1rem auto; width: 42%; z-index: -1; opacity: .56; pointer-events: none }
@@ -88,6 +90,7 @@ h2 { font-weight: 500; font-size: clamp(1.85rem, 3.4vw, 2.65rem); letter-spacing
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) }
   .layer-panel { margin-right: 7px }
+  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 560px) {
   .header-row { flex-direction: column; align-items: flex-start; padding-block: .8rem; gap: .55rem }

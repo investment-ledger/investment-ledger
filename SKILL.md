@@ -1,15 +1,15 @@
 ---
 name: investment-ledger-lite
-description: Reproduce a frozen equity research snapshot, three accounting checks, reverse DCF and conditional operating-scenario odds with standard-library Python.
+description: Run offline financial metrics, three-scenario valuation, path-aligned reverse DCF and standalone research rendering.
 ---
 
 # Investment Ledger Lite
 
 Research and engineering demonstration only. No investment advice or securities recommendation.
 
-1. **Freeze inputs.** Record the price date, currency, price, shares and amount/share scales. Mark each assumption and document its public source when using real data. Use `sources discover` to inspect the catalog and `snapshot` to reproduce the market cap.
-2. **Reconcile statements.** Run `earnings` on same-scope inputs. Stop using any identity that fails or cannot be computed. Preserve source dates and filing locators alongside the research inputs.
-3. **Recompute valuation.** Run `expectations` on the frozen case. Compare WACC rows and explain the operating drivers in each scenario. A binary break-even weight is conditional math. Use a separate evidence-based assessment if a probability judgment is needed.
-4. **Render and read back.** Generate standalone HTML from the calculation JSON using `tools/render_research.py`. Check the frozen mark, units, scenario signs and payoff thresholds against the output. Explain assumptions and alternatives in the narrative.
+1. **Freeze inputs.** Record the date, currency, price, shares, scale and public disclosure location. Label assumptions separately from reported values.
+2. **Check the financials.** Use `nl.py earnings` for statement identities and `nl.py metrics batch` for same-scope operating metrics. Investigate discrepancies and nulls before relying on them.
+3. **Recompute valuation.** Use `nl.py calc` for three operating paths. Read `path_implied_growth_matrix`, both matrices under `sensitivity_matrix`, the equity bridges and `warnings`. Treat values and payoff thresholds as conditional on the inputs.
+4. **Render and read back.** Use `tools/render_research.py` on the Markdown report and check its figures against the calculation. Use `tools/check_visual.py` to verify both HTML layouts and optional print contact sheets.
 
-Use [the quickstart](README.md#60-second-quickstart) for exact commands. The full research methodology, original-document verification and publication gates are Pro capabilities.
+The [offline quickstart](README.md#60-second-quickstart) uses synthetic data. See [valuation contracts](references/valuation.md) and [architecture](references/architecture.md).

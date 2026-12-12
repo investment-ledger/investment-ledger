@@ -1,4 +1,4 @@
-"""Render a Lite expectations JSON artifact as a standalone HTML report."""
+"""Render Markdown or a Lite expectations artifact as an offline report."""
 
 import argparse
 from decimal import Decimal, DecimalException
@@ -10,6 +10,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from nl import read_json
+from tools.ledger_freeform import render_freeform
 
 
 def table(title, headers, rows):
@@ -19,7 +20,7 @@ def table(title, headers, rows):
         for row in rows
     )
     return (
-        f'<div class="table" tabindex="0" role="region" aria-label="{escape(title)}">'
+        f'<div class="table table-wrap" tabindex="0" role="region" aria-label="{escape(title)}">'
         f"<table><caption>{escape(title)}</caption><thead><tr>{heading}</tr></thead>"
         f"<tbody>{body}</tbody></table></div>"
     )
@@ -92,10 +93,22 @@ th {{ color: #28493e }}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("report", type=Path, nargs="?", help="Markdown report")
+    parser.add_argument("--out-dir", type=Path, help="directory for the Markdown rendering")
+    parser.add_argument("--pdf", action="store_true", help="also print the Markdown edition with Chrome")
+    parser.add_argument("--chrome", help="Chrome or Chromium executable")
+    parser.add_argument("--input", type=Path, help="legacy expectations JSON")
+    parser.add_argument("--output", type=Path, help="legacy expectations HTML destination")
     args = parser.parse_args()
     try:
+        if args.report:
+            if args.input or args.output:
+                parser.error("choose a Markdown report or --input and --output")
+            output_dir = render_freeform(args.report, args.out_dir, pdf=args.pdf, chrome=args.chrome)
+            print(f"Rendered {output_dir / 'report.html'}")
+            return
+        if not args.input or not args.output or args.out_dir or args.pdf or args.chrome:
+            parser.error("provide a Markdown report or both --input and --output")
         output = render(read_json(args.input))
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(output, encoding="utf-8")

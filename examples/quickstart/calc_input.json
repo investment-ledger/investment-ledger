@@ -1,0 +1,45 @@
+{
+  "ticker": "DEMO",
+  "currency": "USD",
+  "as_of": "2026-01-01",
+  "unit_scale": 1000000,
+  "price": 18,
+  "shares": 100,
+  "net_cash_narrow": -75,
+  "net_cash_broad": 25,
+  "minority_interest": 20,
+  "declared_unpaid_dividend": 10,
+  "base_revenue": 1000,
+  "base_nopat": 108,
+  "cash_conversion": 0.70,
+  "horizon_years": 5,
+  "discount_rates": [0.08, 0.10, 0.12],
+  "terminal_growth": 0.025,
+  "terminal_roic": 0.16,
+  "scenarios": {
+    "bear": {
+      "rev_growth": [0.01, 0.02, 0.04, 0.04, 0.04],
+      "ebit_margin": [-0.02, 0.02, 0.06, 0.09, 0.10],
+      "capex_ratio": 0.07,
+      "tax_rate": 0.25,
+      "dep_ratio": 0.05,
+      "nwc_ratio": 0.10
+    },
+    "base": {
+      "rev_growth": [0.09, 0.09, 0.08, 0.07, 0.06],
+      "ebit_margin": [0.14, 0.16, 0.17, 0.18, 0.18],
+      "capex_ratio": 0.075,
+      "tax_rate": 0.25,
+      "dep_ratio": 0.05,
+      "nwc_ratio": 0.10
+    },
+    "bull": {
+      "rev_growth": [0.15, 0.14, 0.13, 0.12, 0.10],
+      "ebit_margin": [0.17, 0.20, 0.23, 0.24, 0.25],
+      "capex_ratio": 0.08,
+      "tax_rate": 0.25,
+      "dep_ratio": 0.05,
+      "nwc_ratio": 0.10
+    }
+  }
+}
